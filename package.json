@@ -1,0 +1,25 @@
+{
+  "name": "aoc2026",
+  "version": "0.0.1",
+  "description": "Solutions to 2026's Advent of Code puzzles",
+  "scripts": {
+    "test": "jest",
+    "day-part1-solution": "ts-node runner.ts --part=1",
+    "day-part2-solution": "ts-node runner.ts --part=2",
+    "day-part1-example-solution": "ts-node runner.ts --part=1",
+    "day-part2-example-solution": "ts-node runner.ts --part=2"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tsconfig/strictest": "^2.0.8",
+    "ts-jest": "^29.4.12"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.11",
+    "argparse": "^3.0.4",
+    "node": "^26.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0"
+  }
+}
