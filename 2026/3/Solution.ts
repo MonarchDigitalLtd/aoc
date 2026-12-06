@@ -7,10 +7,9 @@ export default class Solution implements SolutionInterface {
     calculatePart1(rawData: string): bigint {
         const grid = this.parseData(rawData)
 
-        let possibleHorizontalSides: Side[] = [];
-
-        // Exhaustively find all possible valid horizontal edges of the box
+        const boxes: Box[] = [];
         for (let x = 0; x < grid.width; x++) {
+            // First get all tree coordinates in row
             const treeCoords: Coord[] = [];
             for (let y = 0; y < grid.height; y++) {
                 const coord = new Coord(x, y);
@@ -20,30 +19,23 @@ export default class Solution implements SolutionInterface {
                 }
             }
 
-            possibleHorizontalSides = possibleHorizontalSides.concat(this.buildPossibleSides(treeCoords));
+            // Now for each pairing calculate the distance and see if there are trees in the correct positions to make
+            // a square
+            do {
+                const currentCoord: Coord = <Coord>treeCoords.shift();
+                treeCoords.forEach(coord => {
+                    const distance = coord.y - currentCoord.y;
+
+                    if (
+                        grid.contains(new Coord(coord.x + distance, coord.y), '#')
+                        && grid.contains(new Coord(currentCoord.x + distance, currentCoord.y), '#')
+                    ) {
+                        boxes.push(new Box(currentCoord.x, currentCoord.y, distance));
+                    }
+                });
+
+            } while (treeCoords.length > 1);
         }
-
-        // Attempt to pair off all possible horizontal sides
-        const boxes: Box[] = [];
-        do {
-            const currentSide: Side = possibleHorizontalSides.shift();
-
-            possibleHorizontalSides.forEach(side => {
-                if (
-                    currentSide.distance == side.distance
-                    && currentSide.from.y == side.from.y
-                    && currentSide.from.x + currentSide.distance == side.from.x
-                ) {
-                    boxes.push(new Box(
-                        currentSide.from.x,
-                        currentSide.from.y,
-                        currentSide.distance
-                    ));
-                }
-            });
-
-        } while (possibleHorizontalSides.length > 1);
-
         return BigInt(boxes.length);
     }
 
@@ -54,34 +46,8 @@ export default class Solution implements SolutionInterface {
     private parseData(rawData: string): Grid<string> {
         return new Grid(rawData.split("\n").map(row => row.split("")))
     }
-
-    private buildPossibleSides(rowCoords: Coord[]): Side[] {
-        const sides: Side[] = [];
-
-        // Clone array so we don't modify what is passed in
-        rowCoords = rowCoords.slice();
-        do {
-            const currentCoord: Coord = rowCoords.shift();
-            rowCoords.forEach(coord => sides.push(new Side(currentCoord, coord)));
-        } while (rowCoords.length > 1);
-
-        return sides;
-    }
 }
 
-
-class Side {
-    constructor(
-        public readonly from: Coord,
-        public readonly to: Coord,
-    ) {
-    }
-
-    get distance(): number {
-        // Either both Xs or both Ys will be the same so one side of this is always 0 and so it works out nicely
-        return Math.abs(this.from.x - this.to.x) + Math.abs(this.from.y - this.to.y);
-    }
-}
 
 class Box {
     constructor(
@@ -120,8 +86,12 @@ class Grid<CellType> {
     }
 
     contains(coord: Coord, contents: CellType): boolean {
-        const cellData = this.get(coord);
-        return cellData == contents;
+        try {
+            const cellData = this.get(coord);
+            return cellData == contents;
+        } catch (_) {
+            return false;
+        }
     }
 
     get width(): number {
