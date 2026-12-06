@@ -41,26 +41,3 @@ if (typeof data == "string") {
         });
     }
 }
-
-//  console.log(data);
-//
-//  if (args.solution) {
-//
-//  } else {
-//
-//  }
-//
-//
-// if (args.part == 1) {
-//
-// } else {
-//
-// }
-//
-// // const solution = new Solution.Solution();
-//
-//  console.log(solution);
-//
-// //     const foo = testThisThing.testThisThing()
-// //     console.log(foo)
-// // }

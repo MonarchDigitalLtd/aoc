@@ -17,7 +17,7 @@ describe('Run daily solutions', () => {
         const data = readData(year, solution.day);
 
         describe(`${year}`, () => {
-                describe(`Day ${solution.day} Part 1 Examples`, () => {
+            describe(`Day ${solution.day} Part 1 Examples`, () => {
                 data.part1Examples.forEach((exampleData, index) => {
                     test(`Example ${index + 1}`, () => {
                         expect(solution.calculatePart1(exampleData)).toEqual(answers.part1Examples[index]);
